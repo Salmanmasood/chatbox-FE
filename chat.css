@@ -1,0 +1,86 @@
+.moh-chat, .moh-chat * { box-sizing: border-box; }
+.moh-chat {
+  color: #162b26;
+  font-family: Inter, system-ui, sans-serif;
+  width: min(760px, calc(100% - 32px));
+  margin: clamp(16px, 6vh, 64px) auto;
+  background: #fff;
+  border: 1px solid #cad9d2;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgb(31 68 55 / 9%);
+  overflow: hidden;
+}
+.moh-chat .chat-header {
+  padding: clamp(20px, 5vw, 34px);
+  background: #104b3e;
+  color: #fff;
+}
+.moh-chat .chat-header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
+.moh-chat .chat-header p { margin: 6px 0 0; color: #d9ebe4; }
+.moh-chat .chat-thread {
+  min-height: min(240px, 35dvh);
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 20px clamp(14px, 4vw, 28px) 4px;
+}
+.moh-chat .chat-message {
+  width: fit-content;
+  max-width: 96%;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #f1f5f2;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.moh-chat .chat-message-user { margin-inline-start: auto; background: #d9efe5; }
+.moh-chat .chat-author { display: block; margin-bottom: 4px; color: #215949; font-size: 0.85rem; }
+.moh-chat .chat-message p, .moh-chat .chat-message ul, .moh-chat .chat-message ol { margin: 6px 0; }
+.moh-chat .chat-message ul, .moh-chat .chat-message ol { padding-inline-start: 22px; }
+.moh-chat .chat-message h2 { font-size: 1.12rem; }
+.moh-chat .chat-message h3 { font-size: 1rem; }
+.moh-chat .chat-message h2, .moh-chat .chat-message h3 { margin: 12px 0 4px; }
+.moh-chat .chat-user-text { white-space: pre-wrap; }
+.moh-chat .chat-services { margin-top: 12px; border-top: 1px solid #c9dbd2; }
+.moh-chat .chat-status { min-height: 22px; margin: 2px clamp(14px, 4vw, 28px) 8px; color: #344f45; }
+.moh-chat .chat-status.is-thinking { color: #215949; }
+.moh-chat .chat-status.is-thinking::after {
+  content: '\2022\2022\2022';
+  display: inline-block;
+  margin-inline-start: 8px;
+  letter-spacing: 3px;
+  animation: moh-thinking-pulse 1.2s ease-in-out infinite;
+}
+@keyframes moh-thinking-pulse {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moh-chat .chat-status.is-thinking::after { animation: none; }
+}
+.moh-chat .chat-form { border-top: 1px solid #e0e9e4; padding: 14px clamp(14px, 4vw, 28px) 22px; }
+.moh-chat .chat-form label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 650; }
+.moh-chat .chat-compose { display: flex; gap: 8px; align-items: end; }
+.moh-chat .chat-compose textarea {
+  min-width: 0;
+  width: 100%;
+  max-height: 150px;
+  padding: 12px;
+  border: 1px solid #879f93;
+  border-radius: 10px;
+  resize: vertical;
+  font: inherit;
+}
+.moh-chat .chat-compose button {
+  min-height: 46px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  background: #14614e;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.moh-chat .chat-compose button:disabled { opacity: 0.65; cursor: wait; }
+.moh-chat :focus-visible { outline: 2px solid #167d64; outline-offset: 2px; }

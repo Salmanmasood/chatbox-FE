@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOH Service Chat</title>
+  <style>body { margin: 0; background: #eef3f0; }</style>
+  <link rel="stylesheet" href="./chat.css">
+</head>
+<body>
+  <main id="moh-chat"></main>
+  <script type="module">
+    import { mountMohChat } from './chat.js';
+    mountMohChat(document.querySelector('#moh-chat'));
+  </script>
+</body>
+</html>

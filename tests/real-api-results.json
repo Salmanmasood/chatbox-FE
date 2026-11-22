@@ -1,0 +1,100 @@
+{
+  "endpoint": "http://localhost:5223/api/moh/chat",
+  "cookies": "omitted",
+  "turns": [
+    {
+      "message": "hi",
+      "sentToken": false,
+      "receivedToken": false,
+      "tokenRotated": false,
+      "reply": "Hello, I can help you with Oman Ministry of Health services.",
+      "referencedServices": []
+    },
+    {
+      "message": "i am using premartial service",
+      "sentToken": false,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "Did you mean the following service? You can reply yes or with the option number.\n\n1. Premarital Medical Examination Service",
+      "referencedServices": []
+    },
+    {
+      "message": "Yes",
+      "sentToken": true,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "I understand you want to arrange a premarital medical examination.\r\n\r\n## The service you need is Premarital Medical Examination Service\r\n\r\nThis service gives beneficiaries direct access to premarital medical examinations through the eHealth Portal, making it accessible within and outside the Sultanate of Oman. It also reduces the need for in-person visits to healthcare institutions and supports digital transformation and the integration of e-services.\r\n\r\nHow would you like to continue? You can reply with the option number.\r\n1. Show me how to apply\r\n2. Show me the required documents and conditions\r\n3. Explain the full process",
+      "referencedServices": [
+        {
+          "serviceCode": "MOH-IND-06",
+          "serviceName": "Premarital Medical Examination Service",
+          "serviceType": "Individuals"
+        }
+      ]
+    },
+    {
+      "message": "Show me how to apply",
+      "sentToken": true,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "I understand you’d like help with this service.\n\n## Premarital Medical Examination Service\r\n\r\n### How to apply\r\n1. Access the Electronic Health Portal.\r\n2. Select 'Our Services', then proceed to 'Individual Services'.\r\n3. Select the 'Premarital Medical Examination' tab.\r\n4. Select 'Start Service' and verify your identity.\r\n5. Submit the application and attach the required data and documents in accordance with the approved system.\r\n6. The physician in the virtual clinic reviews the submitted information and determines the application status (Approved / Rejected / Pending / Under Review).\r\n7. The service beneficiary will receive a notification with the details of the medical consultation appointment and the video consultation link.\r\n8. Receive medical consultation via video call and obtain the Premarital Medical Examination Certificate in accordance with the approved procedures.\r\n\r\n### Where to apply\r\n- Electronic Health Portal\r\n- Healthcare Institutions\r\n- Sanad Offices\r\n\r\nService code: MOH-IND-06",
+      "referencedServices": [
+        {
+          "serviceCode": "MOH-IND-06",
+          "serviceName": "Premarital Medical Examination Service",
+          "serviceType": "Individuals"
+        }
+      ]
+    },
+    {
+      "message": "1",
+      "sentToken": true,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "I understand you’d like help with this service.\n\n## Premarital Medical Examination Service\r\n\r\n### How to apply\r\n1. Access the Electronic Health Portal.\r\n2. Select 'Our Services', then proceed to 'Individual Services'.\r\n3. Select the 'Premarital Medical Examination' tab.\r\n4. Select 'Start Service' and verify your identity.\r\n5. Submit the application and attach the required data and documents in accordance with the approved system.\r\n6. The physician in the virtual clinic reviews the submitted information and determines the application status (Approved / Rejected / Pending / Under Review).\r\n7. The service beneficiary will receive a notification with the details of the medical consultation appointment and the video consultation link.\r\n8. Receive medical consultation via video call and obtain the Premarital Medical Examination Certificate in accordance with the approved procedures.\r\n\r\n### Where to apply\r\n- Electronic Health Portal\r\n- Healthcare Institutions\r\n- Sanad Offices\r\n\r\nService code: MOH-IND-06",
+      "referencedServices": [
+        {
+          "serviceCode": "MOH-IND-06",
+          "serviceName": "Premarital Medical Examination Service",
+          "serviceType": "Individuals"
+        }
+      ]
+    },
+    {
+      "message": "3.Explain the full process",
+      "sentToken": true,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "I understand you’d like help with this service.\n\n## Premarital Medical Examination Service\r\n\r\n### Fees\r\n- Free of charge\r\n\r\n### Required documents\r\n- Premarital medical examination report issued outside the Sultanate of Oman.\r\n- A valid copy of the non-Omani party's identification document (passport or permanent residence card in the Sultanate of Oman).\r\n\r\n### How to apply\r\n1. Access the Electronic Health Portal.\r\n2. Select 'Our Services', then proceed to 'Individual Services'.\r\n3. Select the 'Premarital Medical Examination' tab.\r\n4. Select 'Start Service' and verify your identity.\r\n5. Submit the application and attach the required data and documents in accordance with the approved system.\r\n6. The physician in the virtual clinic reviews the submitted information and determines the application status (Approved / Rejected / Pending / Under Review).\r\n7. The service beneficiary will receive a notification with the details of the medical consultation appointment and the video consultation link.\r\n8. Receive medical consultation via video call and obtain the Premarital Medical Examination Certificate in accordance with the approved procedures.\r\n\r\n### Processing time\r\n- 15 working days\r\n\r\n### Conditions and validity\r\n- Completion of all required laboratory tests in accordance with the approved Premarital Examinations Service Guideline in the Sultanate of Oman.\r\n- All attached test results must be authenticated through the official channels approved for the service (health authority and Ministry of Foreign Affairs).\r\n\r\n### Where to apply\r\n- Electronic Health Portal\r\n- Healthcare Institutions\r\n- Sanad Offices\r\n\r\n### Who can apply\r\n- Omani citizens planning to get married. Non-Omani individuals planning to marry an Omani citizen.\r\n\r\n### Service details\r\n- This service gives beneficiaries direct access to premarital medical examinations through the eHealth Portal, making it accessible within and outside the Sultanate of Oman. It also reduces the need for in-person visits to healthcare institutions and supports digital transformation and the integration of e-services.\r\n\r\n### Service category\r\n- Premarital Medical Examination Service\r\n\r\nService code: MOH-IND-06",
+      "referencedServices": [
+        {
+          "serviceCode": "MOH-IND-06",
+          "serviceName": "Premarital Medical Examination Service",
+          "serviceType": "Individuals"
+        }
+      ]
+    },
+    {
+      "message": "1",
+      "sentToken": false,
+      "receivedToken": false,
+      "tokenRotated": false,
+      "reply": "I don’t have an active set of options for that number. Which service do you mean? Share its name so I can show the right steps.",
+      "referencedServices": []
+    },
+    {
+      "message": "Show me how to apply",
+      "sentToken": true,
+      "receivedToken": true,
+      "tokenRotated": true,
+      "reply": "I understand you’d like help with this service.\n\n## Premarital Medical Examination Service\r\n\r\n### How to apply\r\n1. Access the Electronic Health Portal.\r\n2. Select 'Our Services', then proceed to 'Individual Services'.\r\n3. Select the 'Premarital Medical Examination' tab.\r\n4. Select 'Start Service' and verify your identity.\r\n5. Submit the application and attach the required data and documents in accordance with the approved system.\r\n6. The physician in the virtual clinic reviews the submitted information and determines the application status (Approved / Rejected / Pending / Under Review).\r\n7. The service beneficiary will receive a notification with the details of the medical consultation appointment and the video consultation link.\r\n8. Receive medical consultation via video call and obtain the Premarital Medical Examination Certificate in accordance with the approved procedures.\r\n\r\n### Where to apply\r\n- Electronic Health Portal\r\n- Healthcare Institutions\r\n- Sanad Offices\r\n\r\nService code: MOH-IND-06",
+      "referencedServices": [
+        {
+          "serviceCode": "MOH-IND-06",
+          "serviceName": "Premarital Medical Examination Service",
+          "serviceType": "Individuals"
+        }
+      ]
+    }
+  ]
+}
