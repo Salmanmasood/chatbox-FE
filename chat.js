@@ -153,6 +153,47 @@ function appendText(parent, tag, text, className) {
   return element;
 }
 
+// Only official HTTPS MOH/Gov.om URLs are interactive. Use DOM text nodes, never HTML.
+// Export tokenization separately so the exact response format can be regression tested.
+export function tokenizeReplyLinks(text) {
+  const pattern = /\[([^\]\r\n]+)\]\((https:\/\/[^\s<>]+?)\)|https:\/\/[^\s<>"'\u060c\u061b]+/gi;
+  const tokens = [];
+  let offset = 0;
+  for (const match of text.matchAll(pattern)) {
+    const url = match[2] || match[0].replace(/[.,;:!?…)\]]+$/g, '');
+    let parsed;
+    try { parsed = new URL(url); } catch { continue; }
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol !== 'https:' || !(host === 'moh.gov.om' || host.endsWith('.moh.gov.om') || host === 'gov.om' || host === 'www.gov.om')
+        || parsed.username || parsed.password || parsed.port) continue;
+    if (match.index > offset) tokens.push({ text: text.slice(offset, match.index) });
+    tokens.push({ text: match[1] || url, href: parsed.href });
+    offset = match.index + (match[2] ? match[0].length : url.length);
+  }
+  if (offset < text.length) tokens.push({ text: text.slice(offset) });
+  return tokens;
+}
+
+export function appendReplyLinks(element, text) {
+  for (const token of tokenizeReplyLinks(text)) {
+    if (!token.href) {
+      element.append(document.createTextNode(token.text));
+      continue;
+    }
+    const link = appendText(element, 'a', token.text, 'chat-manual-link');
+    link.href = token.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = 'Open link in a new tab';
+  }
+}
+
+function appendReplyText(parent, tag, text, className) {
+  const element = appendText(parent, tag, '', className);
+  appendReplyLinks(element, text);
+  return element;
+}
+
 function renderReply(container, reply) {
   let list = null;
   for (const line of reply.split(/\r?\n/)) {
@@ -165,12 +206,12 @@ function renderReply(container, reply) {
         if (item[1]) list.start = Number(item[1]);
         container.append(list);
       }
-      appendText(list, 'li', item[2]);
+      appendReplyText(list, 'li', item[2]);
       continue;
     }
 
     list = null;
-    if (heading) appendText(container, heading[1].length <= 2 ? 'h2' : 'h3', heading[2]);
-    else if (line.trim()) appendText(container, 'p', line);
+    if (heading) appendReplyText(container, heading[1].length <= 2 ? 'h2' : 'h3', heading[2]);
+    else if (line.trim()) appendReplyText(container, 'p', line);
   }
 }
