@@ -4,13 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MOH Service Chat</title>
-  <style>body { margin: 0; background: #eef3f0; }</style>
-  <link rel="stylesheet" href="./chat.css">
+  <link rel="stylesheet" href="./chat.css?v=20261201-username">
+  <link rel="stylesheet" href="./auth.css?v=20261201-username">
 </head>
 <body>
+  <header class="site-nav">
+    <a class="site-brand" href="./"><span class="brand-mark" aria-hidden="true">MOH</span><span>Ministry of Health<small>Sultanate of Oman</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-chat" href="./" aria-current="page">Chat</a>
+      <span id="account-name" hidden></span>
+      <a class="nav-login" id="login-link" href="./login.html" hidden>Login</a>
+      <button id="logout-button" class="nav-logout" type="button" hidden>Logout</button>
+    </nav>
+  </header>
+  <p id="auth-status" class="auth-status" role="status"></p>
   <main id="moh-chat"></main>
   <script type="module">
-    import { mountMohChat } from './chat.js';
+    import { mountMohChat } from './chat.js?v=20261201-username';
+    import { mountAccountNav } from './auth.js?v=20261201-username';
+    mountAccountNav();
     mountMohChat(document.querySelector('#moh-chat'));
   </script>
 </body>
