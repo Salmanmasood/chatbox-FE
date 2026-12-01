@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | MOH Service Chat</title>
+  <link rel="stylesheet" href="./auth.css?v=20261201-username">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="site-brand" href="./"><span class="brand-mark" aria-hidden="true">MOH</span><span>Ministry of Health<small>Sultanate of Oman</small></span></a>
+    <nav aria-label="Main navigation"><a class="nav-chat" href="./">Chat</a><a class="nav-login" href="./login.html" aria-current="page">Login</a></nav>
+  </header>
+  <main class="login-layout">
+    <section class="login-card" aria-labelledby="login-title">
+      <span class="login-kicker">MOH SERVICE ASSISTANT</span>
+      <h1 id="login-title">Welcome back</h1>
+      <p>Sign in to personalize your chat experience.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" placeholder="Enter your username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password">
+        <button class="primary-action" type="submit" disabled>Login</button>
+        <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="guest-option"><span>Prefer not to sign in?</span><a href="./">Continue as guest</a></div>
+      <small class="demo-note">Demo sign-in only. Do not enter real MOH credentials.</small>
+    </section>
+  </main>
+  <script type="module">
+    import { mountLogin } from './auth.js?v=20261201-username';
+    mountLogin();
+  </script>
+</body>
+</html>

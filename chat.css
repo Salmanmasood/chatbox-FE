@@ -84,3 +84,6 @@
 }
 .moh-chat .chat-compose button:disabled { opacity: 0.65; cursor: wait; }
 .moh-chat :focus-visible { outline: 2px solid #167d64; outline-offset: 2px; }
+
+.moh-chat .chat-manual-link { color: #075e93; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.moh-chat .chat-manual-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

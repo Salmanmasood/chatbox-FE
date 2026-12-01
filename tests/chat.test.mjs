@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const source = await readFile(new URL('../chat.js', import.meta.url), 'utf8');
-const { createMohChatSession, mountMohChat } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { createMohChatSession, mountMohChat, tokenizeReplyLinks, appendReplyLinks } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const reply = (token, body = { reply: 'Reply', referencedServices: [] }, status = 200) => new Response(
   JSON.stringify(body), { status, headers: token == null ? {} : { 'X-MohBot-Conversation': token } },
 );
@@ -61,7 +61,7 @@ test('separate mounted widgets keep independent tokens and preserve reply format
   const savedFetch = globalThis.fetch;
   const savedDocument = globalThis.document;
   const requests = [];
-  globalThis.document = { createElement: tag => new Element(tag), body: new Element('body') };
+  globalThis.document = { createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), body: new Element('body') };
   globalThis.fetch = async (url, options) => {
     assert.equal(options.credentials, 'omit');
     requests.push([url, JSON.parse(options.body).conversationId]);
@@ -93,5 +93,23 @@ test('separate mounted widgets keep independent tokens and preserve reply format
     globalThis.fetch = savedFetch;
     if (savedDocument === undefined) delete globalThis.document;
     else globalThis.document = savedDocument;
+  }
+});
+
+test('official PDF links open safely in a new tab', () => {
+  const url = 'https://moh.gov.om/media/wzuluqgt/%D9%84%D9%82%D8%A7%D8%AD%D8%A7%D8%AA.pdf';
+  assert.deepEqual(tokenizeReplyLinks('User manual: [Open PDF](' + url + ')'),
+    [{ text: 'User manual: ' }, { text: 'Open PDF', href: url }]);
+  assert.ok(tokenizeReplyLinks('https://moh.gov.om.example.com/file.pdf').every(t => !t.href));
+  const previous = globalThis.document;
+  globalThis.document = { createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }) };
+  try {
+    const body = new Element();
+    appendReplyLinks(body, url);
+    assert.equal(body.children[0].target, '_blank');
+    assert.equal(body.children[0].rel, 'noopener noreferrer');
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
   }
 });

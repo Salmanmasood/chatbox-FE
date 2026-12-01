@@ -59,3 +59,28 @@ Run `node --test tests/chat.test.mjs` for token rotation, missing headers,
 error recovery, and widget isolation. With the real API running at port 5223,
 run `node tests/real-api.mjs`. With the updated Node proxy running, also run
 `node tests/real-api.mjs http://127.0.0.1:8080/api/moh/chat`.
+
+
+## Optional demo login
+
+Merge and run the backend authentication changes in
+[ChatBox PR #69](https://github.com/Salmanmasood/ChatBox/pull/69) first.
+Start this frontend with `node server.mjs` and open
+`http://127.0.0.1:8080/`. Choose Login or continue chatting as a guest.
+Use the demo username `salman` and the demo password configured in the
+backend PR. The internal account ID is separate from the username, and
+the navigation displays the account's full name.
+
+The Node proxy forwards the login, account and logout endpoints and the
+protected demo authentication cookie. Chat widget conversation tokens
+remain independent of authentication cookies. Login and logout reload
+the chat and start a fresh widget session. No real MOH account access
+is provided. Demo authentication must remain disabled in production.
+
+Official MOH and Gov.om HTTPS links in assistant replies open in new
+tabs. Existing embedded widget setup remains compatible.
+
+Run `node --test tests/chat.test.mjs` for widget and link regression tests.
+With the updated API and Node server running, run
+`node --test tests/auth.test.mjs` for authentication integration checks
+(the demo password can be supplied via the DEMO_PASSWORD environment variable).
