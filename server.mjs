@@ -88,7 +88,8 @@ const server = createServer(async (req, res) => {
   try {
     const upstream = await fetch(upstreamUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json',
+        ...(demoAuthCookie(req) ? { Cookie: demoAuthCookie(req) } : {}) },
       body: JSON.stringify({ message, conversationId }),
       redirect: 'error',
       signal: AbortSignal.timeout(120_000),
@@ -147,8 +148,7 @@ async function proxyAuth(req, res, path) {
     }
     // Only forward the demo authentication cookie. Chat widget conversation
     // tokens remain isolated and are never inherited from browser cookies.
-    const cookie = (req.headers.cookie || '').split(';').map(part => part.trim())
-      .filter(part => part.startsWith('MohBot.DemoAuth=')).join('; ');
+    const cookie = demoAuthCookie(req);
     const upstream = await fetch(new URL(path, upstreamUrl), {
       method: req.method,
       headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
@@ -164,6 +164,11 @@ async function proxyAuth(req, res, path) {
   } catch (error) {
     sendError(res, error instanceof SyntaxError ? 400 : 502, 'Authentication request could not be completed.');
   }
+}
+
+function demoAuthCookie(req) {
+  return (req.headers.cookie || '').split(';').map(part => part.trim())
+    .filter(part => part.startsWith('MohBot.DemoAuth=')).join('; ');
 }
 
 function sendError(res, status, error) {
