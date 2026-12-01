@@ -1,7 +1,7 @@
 let chatCount = 0;
 
 // One session per mounted widget; keep the latest token between submissions.
-export function createMohChatSession({ endpoint = '/api/moh/chat', fetchImpl = globalThis.fetch } = {}) {
+export function createMohChatSession({ endpoint = '/api/moh/chat', fetchImpl = globalThis.fetch, authenticated = false } = {}) {
   let conversationId;
   return {
     async send(message) {
@@ -9,7 +9,7 @@ export function createMohChatSession({ endpoint = '/api/moh/chat', fetchImpl = g
         method: 'POST',
         // The API also accepts cookies. Omit them so separate widgets stay isolated,
         // including the first turn before this widget has its own token.
-        credentials: 'omit',
+        credentials: authenticated ? 'same-origin' : 'omit',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ message, conversationId }),
         signal: AbortSignal.timeout(130_000),
@@ -30,8 +30,8 @@ export function createMohChatSession({ endpoint = '/api/moh/chat', fetchImpl = g
   };
 }
 
-export function mountMohChat(container, { endpoint = '/api/moh/chat' } = {}) {
-  const session = createMohChatSession({ endpoint });
+export function mountMohChat(container, { endpoint = '/api/moh/chat', authenticated = false } = {}) {
+  const session = createMohChatSession({ endpoint, authenticated });
   const inputId = `moh-chat-message-${++chatCount}`;
   const shell = document.createElement('section');
   shell.className = 'moh-chat';

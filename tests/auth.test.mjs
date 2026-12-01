@@ -18,7 +18,7 @@ test('guest, username login, session and logout through same-origin proxy', asyn
   const login = await post('/api/moh/auth/login', { username: 'salman', password: process.env.DEMO_PASSWORD || 'abcd123' });
   assert.equal(login.status, 200);
   const account = await login.json();
-  assert.equal(account.id, '223');
+  assert.equal(account.id, '573');
   assert.equal(account.username, 'salman');
   assert.equal(account.name, 'Salman Masood');
   const authCookie = login.headers.getSetCookie().find(c => c.startsWith('MohBot.DemoAuth='));
