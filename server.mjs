@@ -5,10 +5,14 @@ import { fileURLToPath } from 'node:url';
 const origin = 'http://127.0.0.1:8080';
 const upstreamUrl = 'http://localhost:5223/api/moh/chat';
 const chatPath = '/api/moh/chat';
+const authRoutes = new Map([['/api/moh/auth/me', 'GET'], ['/api/moh/auth/login', 'POST'], ['/api/moh/auth/logout', 'POST']]);
 const assets = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/chat.js': ['chat.js', 'text/javascript; charset=utf-8'],
   '/chat.css': ['chat.css', 'text/css; charset=utf-8'],
+  '/login.html': ['login.html', 'text/html; charset=utf-8'],
+  '/auth.js': ['auth.js', 'text/javascript; charset=utf-8'],
+  '/auth.css': ['auth.css', 'text/css; charset=utf-8'],
 };
 
 const server = createServer(async (req, res) => {
@@ -30,6 +34,11 @@ const server = createServer(async (req, res) => {
     } catch {
       sendError(res, 500, 'A chat UI file could not be loaded.');
     }
+    return;
+  }
+
+  if (authRoutes.get(path) === req.method) {
+    await proxyAuth(req, res, path);
     return;
   }
 
@@ -99,6 +108,63 @@ const server = createServer(async (req, res) => {
     }
   }
 });
+
+
+async function proxyAuth(req, res, path) {
+  if (req.headers.origin && req.headers.origin !== origin) {
+    sendError(res, 403, 'Invalid request origin.');
+    return;
+  }
+  if (req.method === 'POST' && req.headers['content-type']?.split(';')[0].trim() !== 'application/json') {
+    sendError(res, 415, 'Send a JSON request.');
+    return;
+  }
+  try {
+    let body;
+    if (req.method === 'POST') {
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+        size += chunk.length;
+        if (size > 4096) {
+          req.resume();
+          sendError(res, 413, 'Request too large.');
+          return;
+        }
+        chunks.push(chunk);
+      }
+      const input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      if (path.endsWith('/login')) {
+        if (typeof input?.username !== 'string' || input.username.length > 64 ||
+            typeof input?.password !== 'string' || input.password.length > 128) {
+          sendError(res, 400, 'Enter a valid username and password.');
+          return;
+        }
+        body = JSON.stringify({ username: input.username, password: input.password });
+      } else {
+        body = '{}';
+      }
+    }
+    // Only forward the demo authentication cookie. Chat widget conversation
+    // tokens remain isolated and are never inherited from browser cookies.
+    const cookie = (req.headers.cookie || '').split(';').map(part => part.trim())
+      .filter(part => part.startsWith('MohBot.DemoAuth=')).join('; ');
+    const upstream = await fetch(new URL(path, upstreamUrl), {
+      method: req.method,
+      headers: { Accept: 'application/json', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(cookie ? { Cookie: cookie } : {}) },
+      ...(body === undefined ? {} : { body }),
+      redirect: 'error',
+      signal: AbortSignal.timeout(15_000)
+    });
+    const cookies = upstream.headers.getSetCookie();
+    if (cookies.length) res.setHeader('Set-Cookie', cookies);
+    res.writeHead(upstream.status, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(await upstream.text());
+  } catch (error) {
+    sendError(res, error instanceof SyntaxError ? 400 : 502, 'Authentication request could not be completed.');
+  }
+}
 
 function sendError(res, status, error) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
