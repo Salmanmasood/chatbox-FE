@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MOH Service Chat</title>
-  <link rel="stylesheet" href="./chat.css?v=20261201-username">
-  <link rel="stylesheet" href="./auth.css?v=20261201-username">
+  <link rel="stylesheet" href="./chat.css?v=20261201-application-status">
+  <link rel="stylesheet" href="./auth.css?v=20261201-application-status">
 </head>
 <body>
   <header class="site-nav">
@@ -20,10 +20,10 @@
   <p id="auth-status" class="auth-status" role="status"></p>
   <main id="moh-chat"></main>
   <script type="module">
-    import { mountMohChat } from './chat.js?v=20261201-username';
-    import { mountAccountNav } from './auth.js?v=20261201-username';
+    import { mountMohChat } from './chat.js?v=20261201-application-status';
+    import { mountAccountNav } from './auth.js?v=20261201-application-status';
     mountAccountNav();
-    mountMohChat(document.querySelector('#moh-chat'));
+    mountMohChat(document.querySelector('#moh-chat'), { authenticated: true });
   </script>
 </body>
 </html>
