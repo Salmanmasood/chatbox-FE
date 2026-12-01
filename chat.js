@@ -95,7 +95,7 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
 
     try {
       const result = await session.send(message);
-      addMessage('MOH', result.reply, result.referencedServices);
+      addMessage('MOH', result.reply, result.referencedServices, result.applications);
       status.textContent = '';
     } catch (error) {
       if (!input.value) input.value = message;
@@ -114,7 +114,7 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
     }
   });
 
-  function addMessage(author, text, services) {
+  function addMessage(author, text, services, applications) {
     const entry = document.createElement('article');
     entry.className = author === 'You' ? 'chat-message chat-message-user' : 'chat-message';
     appendText(entry, 'strong', author, 'chat-author');
@@ -122,7 +122,8 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
     body.dir = 'auto';
     entry.append(body);
     if (author === 'You') appendText(body, 'p', text, 'chat-user-text');
-    else renderReply(body, text);
+    else if (!renderApplications(body, applications)) renderReply(body, text);
+    else entry.className += ' chat-message-applications';
 
     if (Array.isArray(services) && services.some((service) => service?.serviceCode || service?.serviceName)) {
       const details = document.createElement('section');
@@ -214,4 +215,52 @@ function renderReply(container, reply) {
     if (heading) appendReplyText(container, heading[1].length <= 2 ? 'h2' : 'h3', heading[2]);
     else if (line.trim()) appendReplyText(container, 'p', line);
   }
+}
+
+export function renderApplications(container, view) {
+  if (!view || !Array.isArray(view.rows) || !view.rows.length ||
+      !view.rows.every(row => typeof row?.number === 'string' && typeof row.status === 'string')) return false;
+  const ar = view.language === 'ar';
+  const labels = ar ? { total: 'إجمالي الطلبات', number: 'رقم الطلب', copy: 'نسخ', copied: 'تم النسخ', failed: 'تعذر النسخ', heading: 'طلباتك', select: 'اختيار' }
+    : { total: 'Total applications', number: 'Application number', copy: 'Copy', copied: 'Copied', failed: 'Copy failed', heading: 'Your applications', select: 'Select' };
+  const section = document.createElement('section');
+  section.className = 'application-results';
+  section.dir = ar ? 'rtl' : 'ltr';
+  section.lang = ar ? 'ar' : 'en';
+  container.append(section);
+  appendText(section, 'h2', view.heading || labels.heading);
+  const summary = document.createElement('div');
+  summary.className = 'application-summary';
+  section.append(summary);
+  appendText(summary, 'span', labels.total + ': ' + new Intl.NumberFormat(ar ? 'ar' : 'en').format(view.total ?? view.rows.length));
+  const counts = new Map();
+  for (const row of view.rows) counts.set(row.status, (counts.get(row.status) || 0) + 1);
+  for (const [status, count] of counts) appendText(summary, 'span', status + ': ' + new Intl.NumberFormat(ar ? 'ar' : 'en').format(count), 'application-status-count');
+  const cards = document.createElement('div');
+  cards.className = 'application-grid';
+  section.append(cards);
+  for (const row of view.rows) {
+    const card = document.createElement('article');
+    card.className = 'application-card';
+    cards.append(card);
+    appendText(card, 'h3', row.serviceName || labels.heading);
+    const tone = /^(approved|موافق)$/i.test(row.status) ? 'approved'
+      : /^(draft|مسودة)$/i.test(row.status) ? 'draft'
+      : /return|reject|رفض|إرجاع/i.test(row.status) ? 'attention' : 'submitted';
+    appendText(card, 'span', row.status, 'application-pill application-pill-' + tone);
+    appendText(card, 'div', labels.number, 'application-label');
+    const line = document.createElement('div');
+    line.className = 'application-number-line';
+    card.append(line);
+    const number = appendText(line, 'bdi', row.number, 'application-number');
+    number.dir = 'ltr';
+    const copy = appendText(line, 'button', labels.copy, 'application-copy');
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(row.number); copy.textContent = labels.copied; }
+      catch { copy.textContent = labels.failed; }
+    });
+  }
+  if (typeof view.followUp === 'string' && view.followUp) appendText(section, 'p', view.followUp, 'application-followup');
+  return true;
 }

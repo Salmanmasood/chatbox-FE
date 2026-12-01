@@ -87,3 +87,20 @@
 
 .moh-chat .chat-manual-link { color: #075e93; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .moh-chat .chat-manual-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.moh-chat .chat-message-applications { width: 100%; max-width: 100%; }
+.application-results { text-align: start; }
+.application-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.application-summary span { padding: 6px 9px; border: 1px solid #c9dbd2; background: #fff; border-radius: 8px; font-size: .85rem; }
+.application-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 10px; }
+.application-card { display: flex; flex-direction: column; align-items: start; gap: 8px; min-width: 0; padding: 14px; background: #fff; border: 1px solid #c9dbd2; border-radius: 12px; }
+.moh-chat .application-card h3 { margin: 0; font-size: .95rem; }
+.application-pill { border-radius: 6px; padding: 4px 8px; font-size: .8rem; font-weight: 650; background: #e7edf1; color: #334b60; }
+.application-pill-approved { background: #d9efe5; color: #175741; }
+.application-pill-draft { background: #eee; color: #555; }
+.application-pill-attention { background: #fff0d5; color: #795100; }
+.application-label { font-size: .8rem; color: #52695f; margin-block-start: auto; }
+.application-number-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.application-number { font-family: ui-monospace, monospace; overflow-wrap: anywhere; font-size: .85rem; }
+.application-copy { border: 1px solid #a7bcb2; color: #104b3e; background: white; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; font-size: .8rem; }
+.application-followup { margin-block-start: 12px; }
