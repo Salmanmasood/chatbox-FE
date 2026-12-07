@@ -13,6 +13,7 @@ const assets = {
   '/login.html': ['login.html', 'text/html; charset=utf-8'],
   '/auth.js': ['auth.js', 'text/javascript; charset=utf-8'],
   '/auth.css': ['auth.css', 'text/css; charset=utf-8'],
+  '/logo-ministry-ar.svg': ['logo-ministry-ar.svg', 'image/svg+xml'],
 };
 
 const server = createServer(async (req, res) => {
