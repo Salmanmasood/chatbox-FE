@@ -13,10 +13,10 @@
 .moh-chat .chat-header {
   padding: clamp(20px, 5vw, 34px);
   background: #2884c6;
-  color: #071827;
+  color: #fff;
 }
-.moh-chat .chat-header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
-.moh-chat .chat-header p { margin: 6px 0 0; color: #071827; }
+.moh-chat .chat-header h1 { color: #fff; margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
+.moh-chat .chat-header p { margin: 6px 0 0; color: #fff; }
 .moh-chat .chat-thread {
   min-height: min(240px, 35dvh);
   max-height: 55dvh;
