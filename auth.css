@@ -2,13 +2,13 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: #eef5fa; color: #182f43; font-family: Inter, system-ui, sans-serif; }
 .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px max(16px, calc((100% - 1100px) / 2)); background: #fff; border-bottom: 1px solid #d8e5ef; }
-.site-brand { display: flex; gap: 10px; align-items: center; color: #2884c6; text-decoration: none; font-weight: 750; font-size: .95rem; }
+.site-brand { display: flex; gap: 10px; align-items: center; color: #195d90; text-decoration: none; font-weight: 750; font-size: .95rem; }
 .site-brand small { display: block; font-weight: 400; color: #536e83; font-size: .75rem; }
 .brand-mark { display: block; width: 52px; height: 55px; object-fit: contain; flex-shrink: 0; }
 .site-nav nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: .9rem; }
-.nav-chat { color: #2884c6; text-decoration: none; font-weight: 650; }
+.nav-chat { color: #195d90; text-decoration: none; font-weight: 650; }
 .nav-login, .primary-action { background: #216fa9; color: white; border: 0; border-radius: 9px; font: inherit; font-weight: 650; padding: 11px 18px; text-decoration: none; cursor: pointer; }
-.nav-logout { background: #fff; color: #2884c6; border: 1px solid #b7cddd; border-radius: 9px; padding: 10px 14px; font: inherit; cursor: pointer; }
+.nav-logout { background: #fff; color: #195d90; border: 1px solid #b7cddd; border-radius: 9px; padding: 10px 14px; font: inherit; cursor: pointer; }
 #account-name { font-weight: 650; overflow-wrap: anywhere; }
 .auth-status { text-align: center; color: #754400; font-size: .9rem; margin: 0; }
 .auth-status:not(:empty) { padding: 12px; }
