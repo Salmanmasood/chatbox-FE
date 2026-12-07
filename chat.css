@@ -13,10 +13,10 @@
 .moh-chat .chat-header {
   padding: clamp(20px, 5vw, 34px);
   background: #2884c6;
-  color: #102c43;
+  color: #071827;
 }
 .moh-chat .chat-header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
-.moh-chat .chat-header p { margin: 6px 0 0; color: #102c43; }
+.moh-chat .chat-header p { margin: 6px 0 0; color: #071827; }
 .moh-chat .chat-thread {
   min-height: min(240px, 35dvh);
   max-height: 55dvh;
@@ -102,7 +102,7 @@
 .application-label { font-size: .8rem; color: #526a80; margin-block-start: auto; }
 .application-number-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
 .application-number { font-family: ui-monospace, monospace; overflow-wrap: anywhere; font-size: .85rem; }
-.application-copy { border: 1px solid #a7bed0; color: #2884c6; background: white; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; font-size: .8rem; }
+.application-copy { border: 1px solid #a7bed0; color: #195d90; background: white; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; font-size: .8rem; }
 .application-followup { margin-block-start: 12px; }
 
 .moh-chat .chat-compose button:hover:not(:disabled) { background: #195d90; }
