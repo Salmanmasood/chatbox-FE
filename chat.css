@@ -1,22 +1,22 @@
 .moh-chat, .moh-chat * { box-sizing: border-box; }
 .moh-chat {
-  color: #162b26;
+  color: #182f43;
   font-family: Inter, system-ui, sans-serif;
   width: min(760px, calc(100% - 32px));
   margin: clamp(16px, 6vh, 64px) auto;
   background: #fff;
-  border: 1px solid #cad9d2;
+  border: 1px solid #cbddea;
   border-radius: 20px;
-  box-shadow: 0 12px 36px rgb(31 68 55 / 9%);
+  box-shadow: 0 12px 36px rgb(40 132 198 / 10%);
   overflow: hidden;
 }
 .moh-chat .chat-header {
   padding: clamp(20px, 5vw, 34px);
-  background: #104b3e;
-  color: #fff;
+  background: #2884c6;
+  color: #071827;
 }
 .moh-chat .chat-header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
-.moh-chat .chat-header p { margin: 6px 0 0; color: #d9ebe4; }
+.moh-chat .chat-header p { margin: 6px 0 0; color: #071827; }
 .moh-chat .chat-thread {
   min-height: min(240px, 35dvh);
   max-height: 55dvh;
@@ -28,22 +28,22 @@
   max-width: 96%;
   margin: 0 0 16px;
   padding: 14px 16px;
-  background: #f1f5f2;
+  background: #f1f5f9;
   border-radius: 14px;
   overflow-wrap: anywhere;
   line-height: 1.5;
 }
-.moh-chat .chat-message-user { margin-inline-start: auto; background: #d9efe5; }
-.moh-chat .chat-author { display: block; margin-bottom: 4px; color: #215949; font-size: 0.85rem; }
+.moh-chat .chat-message-user { margin-inline-start: auto; background: #e1f0fc; }
+.moh-chat .chat-author { display: block; margin-bottom: 4px; color: #185b8a; font-size: 0.85rem; }
 .moh-chat .chat-message p, .moh-chat .chat-message ul, .moh-chat .chat-message ol { margin: 6px 0; }
 .moh-chat .chat-message ul, .moh-chat .chat-message ol { padding-inline-start: 22px; }
 .moh-chat .chat-message h2 { font-size: 1.12rem; }
 .moh-chat .chat-message h3 { font-size: 1rem; }
 .moh-chat .chat-message h2, .moh-chat .chat-message h3 { margin: 12px 0 4px; }
 .moh-chat .chat-user-text { white-space: pre-wrap; }
-.moh-chat .chat-services { margin-top: 12px; border-top: 1px solid #c9dbd2; }
-.moh-chat .chat-status { min-height: 22px; margin: 2px clamp(14px, 4vw, 28px) 8px; color: #344f45; }
-.moh-chat .chat-status.is-thinking { color: #215949; }
+.moh-chat .chat-services { margin-top: 12px; border-top: 1px solid #cbddea; }
+.moh-chat .chat-status { min-height: 22px; margin: 2px clamp(14px, 4vw, 28px) 8px; color: #38536b; }
+.moh-chat .chat-status.is-thinking { color: #185b8a; }
 .moh-chat .chat-status.is-thinking::after {
   content: '\2022\2022\2022';
   display: inline-block;
@@ -58,7 +58,7 @@
 @media (prefers-reduced-motion: reduce) {
   .moh-chat .chat-status.is-thinking::after { animation: none; }
 }
-.moh-chat .chat-form { border-top: 1px solid #e0e9e4; padding: 14px clamp(14px, 4vw, 28px) 22px; }
+.moh-chat .chat-form { border-top: 1px solid #dce7ef; padding: 14px clamp(14px, 4vw, 28px) 22px; }
 .moh-chat .chat-form label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 650; }
 .moh-chat .chat-compose { display: flex; gap: 8px; align-items: end; }
 .moh-chat .chat-compose textarea {
@@ -66,7 +66,7 @@
   width: 100%;
   max-height: 150px;
   padding: 12px;
-  border: 1px solid #879f93;
+  border: 1px solid #91aabd;
   border-radius: 10px;
   resize: vertical;
   font: inherit;
@@ -76,14 +76,14 @@
   padding: 0 17px;
   border: 0;
   border-radius: 10px;
-  background: #14614e;
+  background: #216fa9;
   color: #fff;
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
 .moh-chat .chat-compose button:disabled { opacity: 0.65; cursor: wait; }
-.moh-chat :focus-visible { outline: 2px solid #167d64; outline-offset: 2px; }
+.moh-chat :focus-visible { outline: 2px solid #2884c6; outline-offset: 2px; }
 
 .moh-chat .chat-manual-link { color: #075e93; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .moh-chat .chat-manual-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -91,16 +91,18 @@
 .moh-chat .chat-message-applications { width: 100%; max-width: 100%; }
 .application-results { text-align: start; }
 .application-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
-.application-summary span { padding: 6px 9px; border: 1px solid #c9dbd2; background: #fff; border-radius: 8px; font-size: .85rem; }
+.application-summary span { padding: 6px 9px; border: 1px solid #cbddea; background: #fff; border-radius: 8px; font-size: .85rem; }
 .application-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 10px; }
-.application-card { display: flex; flex-direction: column; align-items: start; gap: 8px; min-width: 0; padding: 14px; background: #fff; border: 1px solid #c9dbd2; border-radius: 12px; }
+.application-card { display: flex; flex-direction: column; align-items: start; gap: 8px; min-width: 0; padding: 14px; background: #fff; border: 1px solid #cbddea; border-radius: 12px; }
 .moh-chat .application-card h3 { margin: 0; font-size: .95rem; }
 .application-pill { border-radius: 6px; padding: 4px 8px; font-size: .8rem; font-weight: 650; background: #e7edf1; color: #334b60; }
 .application-pill-approved { background: #d9efe5; color: #175741; }
 .application-pill-draft { background: #eee; color: #555; }
 .application-pill-attention { background: #fff0d5; color: #795100; }
-.application-label { font-size: .8rem; color: #52695f; margin-block-start: auto; }
+.application-label { font-size: .8rem; color: #526a80; margin-block-start: auto; }
 .application-number-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
 .application-number { font-family: ui-monospace, monospace; overflow-wrap: anywhere; font-size: .85rem; }
-.application-copy { border: 1px solid #a7bcb2; color: #104b3e; background: white; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; font-size: .8rem; }
+.application-copy { border: 1px solid #a7bed0; color: #195d90; background: white; padding: 6px 10px; border-radius: 7px; cursor: pointer; font: inherit; font-size: .8rem; }
 .application-followup { margin-block-start: 12px; }
+
+.moh-chat .chat-compose button:hover:not(:disabled) { background: #195d90; }
