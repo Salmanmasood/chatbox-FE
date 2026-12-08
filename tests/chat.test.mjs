@@ -55,6 +55,8 @@ class Element {
   }
   addEventListener(type, handler) { this.listeners.set(type, handler); }
   focus() {}
+  setCustomValidity() {}
+  requestSubmit() { return this.listeners.get('submit')({ preventDefault() {} }); }
 }
 
 test('separate mounted widgets keep independent tokens and preserve reply formatting', async () => {
@@ -78,12 +80,22 @@ test('separate mounted widgets keep independent tokens and preserve reply format
       shell.querySelector('textarea').value = 'Show me how to apply';
       await shell.querySelector('form').listeners.get('submit')({ preventDefault() {} });
     }
+    const welcome = first.children[0].querySelector('.chat-thread').children[0];
+    assert.match(welcome.className, /chat-welcome/);
+    assert.equal(requests.length, 0);
+    assert.equal(welcome.children[3].children.length, 2);
+    welcome.children[2].listeners.get('click')();
+    assert.equal(welcome.children[1].dir, 'rtl');
+    assert.equal(welcome.children[3].children[1].textContent, 'تحقق من حالة طلباتي');
+    welcome.children[2].listeners.get('click')();
+    assert.equal(welcome.children[1].dir, 'ltr');
     await submit(first);
+    assert.equal(welcome.children[3].hidden, true);
     await submit(second);
     await submit(first);
     await submit(second);
     assert.deepEqual(requests, [['/first', undefined], ['/second', undefined], ['/first', '/first-1'], ['/second', '/second-2']]);
-    const botEntry = first.children[0].querySelector('.chat-thread').children[1];
+    const botEntry = first.children[0].querySelector('.chat-thread').children[2];
     const body = botEntry.children[1];
     assert.equal(body.children[0].tagName, 'H3');
     assert.equal(body.children[1].tagName, 'OL');

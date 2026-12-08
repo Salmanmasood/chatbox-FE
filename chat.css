@@ -106,3 +106,9 @@
 .application-followup { margin-block-start: 12px; }
 
 .moh-chat .chat-compose button:hover:not(:disabled) { background: #195d90; }
+
+.moh-chat .chat-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.moh-chat .chat-quick-actions[hidden], .moh-chat .chat-language[hidden] { display: none; }
+.moh-chat .chat-quick-actions button, .moh-chat .chat-language { border: 1px solid #91b7d4; background: #fff; color: #185b8a; border-radius: 9px; padding: 10px 12px; font: inherit; cursor: pointer; text-align: start; }
+.moh-chat .chat-language { margin-top: 8px; font-size: .85rem; padding: 5px 10px; }
+.moh-chat .chat-quick-actions button:hover, .moh-chat .chat-language:hover { background: #e1f0fc; }
