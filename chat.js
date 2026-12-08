@@ -30,7 +30,7 @@ export function createMohChatSession({ endpoint = '/api/moh/chat', fetchImpl = g
   };
 }
 
-export function mountMohChat(container, { endpoint = '/api/moh/chat', authenticated = false } = {}) {
+export function mountMohChat(container, { endpoint = '/api/moh/chat', authenticated = false, language = document.documentElement?.lang || 'en' } = {}) {
   const session = createMohChatSession({ endpoint, authenticated });
   const inputId = `moh-chat-message-${++chatCount}`;
   const shell = document.createElement('section');
@@ -59,6 +59,49 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
   const input = shell.querySelector('textarea');
   const send = shell.querySelector('button');
 
+  // Welcome content is local and never sent to the API.
+  const arabic = /^ar(?:-|$)/i.test(language);
+  const welcomeCopy = {
+    en: { text: 'Hi! Welcome to the Ministry of Health.\nI am your AI assistant. I can help you with MOH eServices, service requirements and procedures, and check your application status.\nHow can I help you today?', actions: [['Explore MOH eServices', 'What MOH eServices are available?'], ['Check my application status', 'I want to check my application status']] },
+    ar: { text: 'مرحبًا! أهلًا بك في وزارة الصحة.\nأنا مساعدك الذكي. يمكنني مساعدتك في التعرف على الخدمات الإلكترونية لوزارة الصحة ومتطلباتها وإجراءاتها، والتحقق من حالة طلباتك.\nكيف يمكنني مساعدتك اليوم؟', actions: [['استكشف الخدمات الإلكترونية', 'ما الخدمات الإلكترونية المتاحة في وزارة الصحة؟'], ['تحقق من حالة طلباتي', 'أريد التحقق من حالة طلباتي']] },
+  };
+  const welcome = addMessage('MOH', welcomeCopy[arabic ? 'ar' : 'en'].text);
+  welcome.className += ' chat-welcome';
+  const welcomeBody = welcome.children[1];
+  const languageButton = appendText(welcome, 'button', arabic ? 'English' : 'العربية', 'chat-language');
+  languageButton.type = 'button';
+  const actions = document.createElement('div');
+  actions.className = 'chat-quick-actions';
+  welcome.append(actions);
+  let welcomeLanguage = arabic ? 'ar' : 'en';
+  function renderWelcome() {
+    const copy = welcomeCopy[welcomeLanguage];
+    welcomeBody.replaceChildren();
+    welcomeBody.lang = welcomeLanguage;
+    welcomeBody.dir = welcomeLanguage === 'ar' ? 'rtl' : 'ltr';
+    renderReply(welcomeBody, copy.text);
+    languageButton.textContent = welcomeLanguage === 'ar' ? 'English' : 'العربية';
+    languageButton.lang = welcomeLanguage === 'ar' ? 'en' : 'ar';
+    actions.replaceChildren();
+    actions.dir = welcomeBody.dir;
+    actions.lang = welcomeLanguage;
+    for (const [label, message] of copy.actions) {
+      const button = appendText(actions, 'button', label);
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        if (send.disabled || actions.hidden) return;
+        input.value = message;
+        input.setCustomValidity('');
+        form.requestSubmit();
+      });
+    }
+  }
+  languageButton.addEventListener('click', () => {
+    welcomeLanguage = welcomeLanguage === 'ar' ? 'en' : 'ar';
+    renderWelcome();
+  });
+  renderWelcome();
+
   input.addEventListener('input', () => input.setCustomValidity(''));
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -77,6 +120,8 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
       return;
     }
 
+    actions.hidden = true;
+    languageButton.hidden = true;
     addMessage('You', message);
     input.value = '';
     send.disabled = true;
@@ -143,6 +188,7 @@ export function mountMohChat(container, { endpoint = '/api/moh/chat', authentica
 
     thread.append(entry);
     thread.scrollTop = thread.scrollHeight;
+    return entry;
   }
 }
 
